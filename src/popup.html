@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseases Checker — Symptom Information Guide</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="symptomwise-app">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-wrap">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="app-name">Diseases Checker</h1>
+            <p class="app-tagline">Symptom &amp; Condition Information Guide</p>
+          </div>
+        </div>
+
+        <span class="badge-offline" title="All processing occurs locally in your browser. No health data is stored or transmitted.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="badge-icon">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Offline &bull; Private
+        </span>
+      </div>
+
+      <!-- Step Tracker -->
+      <nav class="step-tracker" aria-label="Progress">
+        <div class="step-indicator active" id="step-nav-select">
+          <span class="step-dot">1</span>
+          <span>Select Symptoms</span>
+        </div>
+        <div class="step-line" aria-hidden="true"></div>
+        <div class="step-indicator" id="step-nav-results">
+          <span class="step-dot">2</span>
+          <span>Possible Causes</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: Symptom Selector -->
+    <main class="view-section active" id="view-symptoms" role="region" aria-label="Symptom Selector">
+      <!-- Emergency Screen Prompt -->
+      <div class="emergency-strip" id="btn-trigger-emergency-view" role="button" tabindex="0" aria-label="Open emergency warning signs checklist">
+        <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="12 2 2 22 22 22 12 2"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div class="strip-text">
+          <strong>Experiencing severe or emergency warning signs?</strong>
+          <span>Difficulty breathing, chest pain, or sudden weakness require immediate emergency care.</span>
+        </div>
+        <span class="strip-btn">Review Signs &rarr;</span>
+      </div>
+
+      <div class="intro-block">
+        <h2 class="section-title">Select Your Symptoms</h2>
+        <p class="section-text">Choose the symptoms you are experiencing to view potential educational causes and guidance.</p>
+      </div>
+
+      <!-- Search Input -->
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <label for="input-search-symptoms" class="sr-only">Search symptoms</label>
+        <input type="text" id="input-search-symptoms" class="search-input" placeholder="Search symptoms (e.g. fever, headache, earache)...">
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="category-filter-bar" id="category-filter-bar" role="tablist" aria-label="Symptom Categories">
+        <button type="button" class="cat-btn active" data-category="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="cat-btn" data-category="general" role="tab" aria-selected="false">General</button>
+        <button type="button" class="cat-btn" data-category="head_neuro" role="tab" aria-selected="false">Head &amp; Neuro</button>
+        <button type="button" class="cat-btn" data-category="respiratory" role="tab" aria-selected="false">Respiratory</button>
+        <button type="button" class="cat-btn" data-category="digestive" role="tab" aria-selected="false">Digestive</button>
+        <button type="button" class="cat-btn" data-category="skin" role="tab" aria-selected="false">Skin</button>
+        <button type="button" class="cat-btn" data-category="musculoskeletal" role="tab" aria-selected="false">Muscles &amp; Joints</button>
+        <button type="button" class="cat-btn" data-category="ent" role="tab" aria-selected="false">Ear, Nose &amp; Throat</button>
+      </div>
+
+      <!-- Symptoms Selector Card -->
+      <div class="symptom-selection-card">
+        <div class="symptoms-grid" id="symptoms-grid" role="group" aria-label="Available symptoms list">
+          <!-- Dynamically populated checkboxes -->
+        </div>
+
+        <div class="selected-summary-bar">
+          <span>Selected: <span id="selected-count-tag" class="selected-count-tag">0 symptoms</span></span>
+          <button type="button" id="btn-clear-selection" class="btn-clear-selection">Clear Selection</button>
+        </div>
+      </div>
+
+      <!-- Optional Clinical Context Form -->
+      <div class="context-panel">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="select-duration" class="form-label">Duration (Optional)</label>
+            <select id="select-duration" class="form-select">
+              <option value="unspecified">Not specified</option>
+              <option value="less_24h">Less than 24 hours</option>
+              <option value="1_to_3_days">1 to 3 days</option>
+              <option value="4_to_7_days">4 to 7 days</option>
+              <option value="1_to_2_weeks">1 to 2 weeks</option>
+              <option value="more_2_weeks">More than 2 weeks</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="select-severity" class="form-label">Severity (Optional)</label>
+            <select id="select-severity" class="form-select">
+              <option value="unspecified">Not specified</option>
+              <option value="mild">Mild (Noticeable but does not stop daily tasks)</option>
+              <option value="moderate">Moderate (Interferes with some daily activities)</option>
+              <option value="severe">Severe (Significantly restricts usual tasks)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Check Button -->
+      <button type="button" id="btn-check-symptoms" class="btn btn-primary">
+        <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>Explore Possible Causes</span>
+      </button>
+    </main>
+
+    <!-- VIEW 2: Emergency Warning Screen -->
+    <section class="view-section" id="view-emergency" role="region" aria-label="Emergency Safety Screen">
+      <div class="emergency-alert-card">
+        <div class="alert-header">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="12 2 2 22 22 22 12 2"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <h2 class="alert-title">Emergency Warning Signs Check</h2>
+        </div>
+        <p class="alert-body-text">
+          If you or someone around you is experiencing any of the critical symptoms below, do not wait for an online assessment. <strong>Contact emergency services or visit an emergency hospital immediately.</strong>
+        </p>
+
+        <div class="emergency-checklist" id="emergency-checklist">
+          <!-- Dynamically populated from medical knowledge -->
+        </div>
+
+        <div id="emergency-action-prompt" style="display: none; margin-top: 10px; padding: 10px; background: #FFF; border-radius: 6px; border: 1px solid var(--color-warning);">
+          <strong style="color: var(--color-warning); display: block; margin-bottom: 4px;">EMERGENCY DETECTED:</strong>
+          <span style="font-size: 11.5px; color: #333;">One or more critical warning signs are selected. Please call your regional emergency number (e.g. 999, 911, 112) or proceed to the nearest emergency department right now.</span>
+        </div>
+      </div>
+
+      <div class="button-bar-split">
+        <button type="button" id="btn-back-from-emergency" class="btn btn-secondary">&larr; Back to Symptoms</button>
+        <button type="button" id="btn-emergency-clear" class="btn btn-secondary">Uncheck All Signs</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Results & Associated Explanations -->
+    <section class="view-section" id="view-results" role="region" aria-label="Possible Causes Results">
+      <div class="intro-block">
+        <h2 class="section-title">Possible Explanations</h2>
+        <p class="section-text" id="results-meta-text">Based on your selected symptoms:</p>
+      </div>
+
+      <!-- Essential Medical Disclaimer Box -->
+      <aside class="disclaimer-box" role="note">
+        <div class="disclaimer-title">Important Medical Notice</div>
+        <p class="disclaimer-text">
+          Symptoms alone cannot establish a medical diagnosis. The conditions listed below are educational possibilities that may be associated with your symptoms. They are not a confirmation that you have any particular condition. Always consult a qualified medical professional for an accurate diagnosis and treatment plan.
+        </p>
+      </aside>
+
+      <!-- Results Container -->
+      <div class="conditions-list" id="conditions-list" role="feed" aria-busy="false">
+        <!-- Dynamically rendered condition cards -->
+      </div>
+
+      <div class="button-bar-split">
+        <button type="button" id="btn-back-to-selector" class="btn btn-secondary">&larr; Edit Symptoms</button>
+        <button type="button" id="btn-view-references" class="btn btn-secondary">View References</button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Medical References -->
+    <section class="view-section" id="view-references" role="region" aria-label="Medical References">
+      <div class="intro-block">
+        <h2 class="section-title">Reputable Medical References</h2>
+        <p class="section-text">The information in Diseases Checker is structured using reliable, publicly accessible medical and public-health resources:</p>
+      </div>
+
+      <div class="references-list" id="references-list">
+        <!-- Dynamically loaded from medical_knowledge.json -->
+      </div>
+
+      <button type="button" id="btn-back-from-references" class="btn btn-secondary" style="width: 100%; margin-top: 8px;">
+        &larr; Back to Results
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-nav">
+        <button type="button" id="footer-btn-references" class="footer-link-btn">Medical Sources &amp; References</button>
+        <button type="button" id="footer-btn-emergency" class="footer-link-btn" style="color: var(--color-warning);">Emergency Signs</button>
+      </div>
+      <p class="footer-disclaimer-text">
+        <strong>Diseases Checker</strong> is an educational health-information tool. It does not provide prescriptions, treatment plans, or definitive diagnoses. Offline data sourced from NHS, MedlinePlus &amp; CDC public clinical guides.
+      </p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

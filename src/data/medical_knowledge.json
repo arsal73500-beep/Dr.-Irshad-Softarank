@@ -1,0 +1,257 @@
+{
+  "references": [
+    {
+      "id": "nhs_conditions",
+      "source": "NHS Health A to Z",
+      "organization": "National Health Service (UK)",
+      "url": "https://www.nhs.uk/conditions/",
+      "description": "Comprehensive, clinically verified UK public health reference guide covering symptoms, self-care, and when to seek medical help."
+    },
+    {
+      "id": "medlineplus_symptoms",
+      "source": "MedlinePlus Medical Encyclopedia",
+      "organization": "U.S. National Library of Medicine (NIH)",
+      "url": "https://medlineplus.gov/encyclopedia.html",
+      "description": "Authoritative consumer health information resource from the world's largest biomedical library."
+    },
+    {
+      "id": "cdc_diseases",
+      "source": "Centers for Disease Control and Prevention (CDC)",
+      "organization": "U.S. Department of Health and Human Services",
+      "url": "https://www.cdc.gov/",
+      "description": "National public health agency guidance on infectious illnesses, seasonal respiratory viruses, and prevention."
+    },
+    {
+      "id": "nice_guidance",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "organization": "NICE (UK)",
+      "url": "https://www.nice.org.uk/guidance",
+      "description": "Evidence-based guidelines on clinical diagnosis, primary care assessment, and urgent referral thresholds."
+    }
+  ],
+  "emergencySigns": [
+    {
+      "id": "em_breathing",
+      "label": "Severe difficulty breathing, gasping for air, or persistent blueness around the lips",
+      "guidance": "Severe shortness of breath or respiratory distress is a critical medical emergency requiring urgent attention."
+    },
+    {
+      "id": "em_chest_pain",
+      "label": "Crushing, squeezing chest pain or pressure spreading to the jaw, neck, back, or arm",
+      "guidance": "Acute chest pressure with radiating discomfort may indicate acute myocardial infarction or cardiovascular compromise."
+    },
+    {
+      "id": "em_stroke",
+      "label": "Sudden facial drooping, arm or leg weakness/numbness (especially one-sided), or slurred speech",
+      "guidance": "Sudden unilateral neurological deficits are key warning signs of stroke requiring immediate emergency evaluation."
+    },
+    {
+      "id": "em_consciousness",
+      "label": "New onset severe confusion, loss of consciousness, fainting with chest pain, or unresponsiveness",
+      "guidance": "Acute altered mental status or syncope requires prompt in-person emergency hospital care."
+    },
+    {
+      "id": "em_headache",
+      "label": "Sudden explosive 'thunderclap' headache reaching maximum intensity within seconds",
+      "guidance": "A hyperacute severe headache requires urgent investigation to exclude intracranial emergencies."
+    }
+  ],
+  "categories": [
+    {
+      "id": "general",
+      "name": "General",
+      "symptoms": [
+        { "id": "fever", "name": "Fever", "description": "Elevated body temperature above 38°C (100.4°F)" },
+        { "id": "fatigue", "name": "Fatigue", "description": "Persistent tiredness or feeling drained of energy" },
+        { "id": "weakness", "name": "Weakness", "description": "Generalized lack of physical strength" },
+        { "id": "chills", "name": "Chills", "description": "Shivering or feeling cold even when wrapped up" }
+      ]
+    },
+    {
+      "id": "head_neuro",
+      "name": "Head & Neurological",
+      "symptoms": [
+        { "id": "headache", "name": "Headache", "description": "Ache, throbbing, or pressure in the head or temples" },
+        { "id": "dizziness", "name": "Dizziness", "description": "Feeling lightheaded, unsteady, or faint" }
+      ]
+    },
+    {
+      "id": "respiratory",
+      "name": "Respiratory",
+      "symptoms": [
+        { "id": "cough", "name": "Cough", "description": "Dry or chesty/phlegmy cough" },
+        { "id": "sore_throat", "name": "Sore throat", "description": "Pain, scratchiness, or irritation when swallowing" },
+        { "id": "shortness_of_breath", "name": "Shortness of breath", "description": "Mild to moderate breathlessness during usual tasks" }
+      ]
+    },
+    {
+      "id": "digestive",
+      "name": "Digestive",
+      "symptoms": [
+        { "id": "nausea", "name": "Nausea", "description": "Queasy feeling in the stomach" },
+        { "id": "vomiting", "name": "Vomiting", "description": "Throwing up stomach contents" },
+        { "id": "abdominal_discomfort", "name": "Abdominal discomfort", "description": "Cramping, aching, or bloating in the tummy" },
+        { "id": "diarrhoea", "name": "Diarrhoea", "description": "Frequent watery or loose stools" }
+      ]
+    },
+    {
+      "id": "skin",
+      "name": "Skin",
+      "symptoms": [
+        { "id": "itching", "name": "Itching", "description": "Prickly or irritating urge to scratch the skin" },
+        { "id": "rash", "name": "Rash", "description": "Redness, raised bumps, patches, or skin texture change" }
+      ]
+    },
+    {
+      "id": "musculoskeletal",
+      "name": "Musculoskeletal",
+      "symptoms": [
+        { "id": "joint_pain", "name": "Joint pain", "description": "Aching or stiffness in knees, fingers, hips, or wrists" },
+        { "id": "muscle_pain", "name": "Muscle pain", "description": "Soreness, aching, or tenderness across muscles" },
+        { "id": "back_pain", "name": "Back pain", "description": "Ache or stiffness in the upper, mid, or lower back" }
+      ]
+    },
+    {
+      "id": "ent",
+      "name": "Ear, Nose & Throat",
+      "symptoms": [
+        { "id": "earache", "name": "Earache", "description": "Sharp, dull, or burning pain in one or both ears" },
+        { "id": "nasal_congestion", "name": "Nasal congestion", "description": "Stuffy, blocked nose or runny nasal discharge" }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "common_cold",
+      "name": "Common Cold (Viral Upper Respiratory Infection)",
+      "matchedSymptoms": ["cough", "sore_throat", "nasal_congestion", "fatigue", "fever", "headache", "chills"],
+      "primaryTriggers": ["nasal_congestion", "cough", "sore_throat"],
+      "explanation": "A mild viral infection affecting the nose and upper throat. It is very common, usually self-limiting, and caused by rhinoviruses or other seasonal respiratory viruses.",
+      "commonAssociatedSymptoms": ["Sneezing", "Watery eyes", "Mild fever", "Post-nasal drip", "Low-grade body aches"],
+      "whenToSeekCare": "Seek medical review if symptoms persist longer than 10 to 14 days without improvement, high fever develops, ear pain worsens, or breathing becomes uncomfortable.",
+      "referenceId": "nhs_conditions",
+      "referenceUrl": "https://www.nhs.uk/conditions/common-cold/"
+    },
+    {
+      "id": "influenza",
+      "name": "Influenza (Seasonal Flu)",
+      "matchedSymptoms": ["fever", "chills", "fatigue", "weakness", "muscle_pain", "headache", "cough", "sore_throat"],
+      "primaryTriggers": ["fever", "chills", "muscle_pain", "fatigue"],
+      "explanation": "A contagious viral illness caused by influenza viruses that typically has a more sudden, intense onset than a cold, causing high fever, prominent muscular aching, and exhaustion.",
+      "commonAssociatedSymptoms": ["High temperature", "Severe body aches", "Sweating and shivering", "Dry cough", "Extreme exhaustion"],
+      "whenToSeekCare": "See a doctor promptly if you belong to a higher-risk group (e.g. elderly, pregnant, asthma, diabetes), or if breathing becomes labored, chest pain arises, or fluid intake is difficult.",
+      "referenceId": "cdc_diseases",
+      "referenceUrl": "https://www.cdc.gov/flu/about/index.html"
+    },
+    {
+      "id": "gastroenteritis",
+      "name": "Acute Gastroenteritis (Stomach Bug / Foodborne Illness)",
+      "matchedSymptoms": ["nausea", "vomiting", "diarrhoea", "abdominal_discomfort", "fever", "chills", "fatigue", "weakness"],
+      "primaryTriggers": ["diarrhoea", "vomiting", "nausea", "abdominal_discomfort"],
+      "explanation": "Inflammation of the stomach and intestines commonly caused by viral infections (such as norovirus or rotavirus) or bacterial toxins from contaminated food or water.",
+      "commonAssociatedSymptoms": ["Stomach cramps", "Watery bowel motions", "Low-grade fever", "Dry mouth", "Loss of appetite"],
+      "whenToSeekCare": "Seek prompt medical attention if you notice signs of dehydration (dark urine, dizziness upon standing, dry mouth), blood in stool or vomit, inability to keep fluids down for 24 hours, or severe localized abdominal pain.",
+      "referenceId": "medlineplus_symptoms",
+      "referenceUrl": "https://medlineplus.gov/gastroenteritis.html"
+    },
+    {
+      "id": "tension_headache",
+      "name": "Tension-Type Headache",
+      "matchedSymptoms": ["headache", "fatigue", "muscle_pain"],
+      "primaryTriggers": ["headache"],
+      "explanation": "The most frequent type of headache, characterized by a dull, aching band of tightness around both sides of the forehead or base of the neck, often linked to stress, poor posture, or lack of sleep.",
+      "commonAssociatedSymptoms": ["Tightness across forehead or neck", "Mild scalp tenderness", "Fatigue", "Sensitivity to bright light or noise without nausea"],
+      "whenToSeekCare": "Consult a healthcare provider if headaches occur several times a week, increase steadily in frequency or severity, wake you from sleep, or do not respond to over-the-counter measures.",
+      "referenceId": "nhs_conditions",
+      "referenceUrl": "https://www.nhs.uk/conditions/tension-headaches/"
+    },
+    {
+      "id": "allergic_rhinitis",
+      "name": "Allergic Rhinitis (Hay Fever / Environmental Allergies)",
+      "matchedSymptoms": ["nasal_congestion", "itching", "cough", "fatigue", "headache"],
+      "primaryTriggers": ["nasal_congestion", "itching"],
+      "explanation": "An allergic reaction of the nasal lining triggered by airborne allergens such as pollen, house dust mites, pet dander, or mold spores.",
+      "commonAssociatedSymptoms": ["Itchy nose, palate, or roof of mouth", "Clear watery runny nose", "Itchy, red, or watery eyes", "Sneezing bouts"],
+      "whenToSeekCare": "Consult a doctor or pharmacist if symptoms interfere with sleep, work, or daily activities, or if over-the-counter antihistamines and nasal sprays are ineffective.",
+      "referenceId": "nhs_conditions",
+      "referenceUrl": "https://www.nhs.uk/conditions/hay-fever/"
+    },
+    {
+      "id": "acute_sinusitis",
+      "name": "Acute Sinusitis (Sinus Infection)",
+      "matchedSymptoms": ["nasal_congestion", "headache", "fever", "fatigue", "earache", "cough"],
+      "primaryTriggers": ["nasal_congestion", "headache"],
+      "explanation": "Inflammation or infection of the air-filled sinuses behind the forehead, cheeks, and eyes, frequently developing following a cold or respiratory infection.",
+      "commonAssociatedSymptoms": ["Facial pressure and tenderness behind eyes or cheeks", "Thick discolored nasal discharge", "Reduced sense of smell", "Upper tooth ache"],
+      "whenToSeekCare": "See a clinician if symptoms last more than 10 days without improving, worsen after initially getting better, or are accompanied by severe forehead headache or high fever.",
+      "referenceId": "medlineplus_symptoms",
+      "referenceUrl": "https://medlineplus.gov/sinusitis.html"
+    },
+    {
+      "id": "acute_otitis_media",
+      "name": "Acute Otitis Media (Middle Ear Infection)",
+      "matchedSymptoms": ["earache", "fever", "nasal_congestion", "fatigue", "headache"],
+      "primaryTriggers": ["earache", "fever"],
+      "explanation": "An infection of the middle ear space behind the eardrum, common following a cold or respiratory virus due to temporary blockage of the Eustachian tube.",
+      "commonAssociatedSymptoms": ["Ear fullness or muffled hearing", "Fluid drainage from ear canal", "Irritability", "Mild dizziness"],
+      "whenToSeekCare": "Seek medical evaluation if ear pain is severe, lasts more than 2 to 3 days, fluid or blood drains from the ear, or there is swelling or redness behind the ear.",
+      "referenceId": "nhs_conditions",
+      "referenceUrl": "https://www.nhs.uk/conditions/ear-infections/"
+    },
+    {
+      "id": "strep_pharyngitis",
+      "name": "Acute Pharyngitis / Tonsillitis",
+      "matchedSymptoms": ["sore_throat", "fever", "chills", "headache", "fatigue", "weakness"],
+      "primaryTriggers": ["sore_throat", "fever"],
+      "explanation": "Inflammation of the throat and tonsils caused by viral infections (most common) or group A Streptococcus bacteria (strep throat).",
+      "commonAssociatedSymptoms": ["Pain on swallowing", "Swollen tender lymph nodes in neck", "Red, enlarged tonsils with or without white patches", "Absence of a cough"],
+      "whenToSeekCare": "Consult a healthcare professional for throat examination and potential swab if throat pain is severe, you have difficulty swallowing saliva, cannot open your mouth widely, or have a persistent high fever.",
+      "referenceId": "nice_guidance",
+      "referenceUrl": "https://www.nice.org.uk/guidance/ng84"
+    },
+    {
+      "id": "contact_dermatitis_urticaria",
+      "name": "Acute Dermatitis or Urticaria (Hives / Skin Reaction)",
+      "matchedSymptoms": ["itching", "rash"],
+      "primaryTriggers": ["itching", "rash"],
+      "explanation": "Inflammatory skin response triggered by contact with an irritating substance, allergen (such as soaps, plants, or fabrics), or systemic histamine release.",
+      "commonAssociatedSymptoms": ["Raised red welts or patchy redness", "Skin dryness, flaking, or burning sensation", "Blisters in localized contact areas"],
+      "whenToSeekCare": "Seek emergency care immediately if a rash occurs alongside facial or tongue swelling, throat tightness, or breathing trouble. See a GP if the rash is painful, spreading rapidly, or shows signs of infection like pus.",
+      "referenceId": "nhs_conditions",
+      "referenceUrl": "https://www.nhs.uk/conditions/hives/"
+    },
+    {
+      "id": "musculoskeletal_strain",
+      "name": "Musculoskeletal Strain / Overuse",
+      "matchedSymptoms": ["muscle_pain", "back_pain", "joint_pain", "fatigue"],
+      "primaryTriggers": ["back_pain", "muscle_pain", "joint_pain"],
+      "explanation": "Mechanical irritation, microscopic tearing, or tension in muscles, tendons, or ligaments caused by unaccustomed physical activity, heavy lifting, or prolonged awkward posture.",
+      "commonAssociatedSymptoms": ["Local tenderness on movement or palpation", "Stiffness after resting", "Muscle spasms", "Reduced range of motion"],
+      "whenToSeekCare": "Consult a healthcare provider if pain persists beyond 2 weeks, radiates down the leg with numbness or weakness, follows major trauma, or is accompanied by unexplained weight loss or fever.",
+      "referenceId": "medlineplus_symptoms",
+      "referenceUrl": "https://medlineplus.gov/sprainsandstrains.html"
+    },
+    {
+      "id": "benign_positional_vertigo",
+      "name": "Peripheral Vestibular Imbalance (e.g., BPPV or Labyrinthitis)",
+      "matchedSymptoms": ["dizziness", "nausea", "vomiting", "earache"],
+      "primaryTriggers": ["dizziness"],
+      "explanation": "A disturbance in the inner ear balance system, often caused by dislodged calcium particles (BPPV) or viral irritation of the vestibular nerve.",
+      "commonAssociatedSymptoms": ["Brief sensation of spinning triggered by head movements", "Unsteadiness when walking", "Mild nausea during episodes", "No limb weakness or speech changes"],
+      "whenToSeekCare": "Consult a doctor for diagnostic positional testing and balance assessment. Seek urgent care if dizziness is accompanied by sudden hearing loss, double vision, difficulty speaking, or severe unsteadiness.",
+      "referenceId": "nhs_conditions",
+      "referenceUrl": "https://www.nhs.uk/conditions/vertigo/"
+    },
+    {
+      "id": "mild_bronchitis",
+      "name": "Acute Bronchitis (Chest Cold)",
+      "matchedSymptoms": ["cough", "fatigue", "shortness_of_breath", "fever", "chills", "sore_throat"],
+      "primaryTriggers": ["cough", "shortness_of_breath"],
+      "explanation": "Inflammation of the bronchial airways usually resulting from a viral respiratory infection that follows a common cold.",
+      "commonAssociatedSymptoms": ["Persistent hacking cough", "Clear, yellow, or greenish sputum", "Mild chest discomfort on coughing", "Low-grade fever"],
+      "whenToSeekCare": "See a doctor if cough lasts longer than 3 weeks, you produce blood in sputum, you have underlying lung disease (such as asthma or COPD), or breathlessness interferes with everyday rest.",
+      "referenceId": "medlineplus_symptoms",
+      "referenceUrl": "https://medlineplus.gov/acutebronchitis.html"
+    }
+  ]
+}
